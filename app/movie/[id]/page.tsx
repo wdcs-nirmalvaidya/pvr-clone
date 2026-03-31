@@ -1,20 +1,6 @@
 import Link from "next/link";
 import { allMovies } from "../../../data/movies";
-
-const cinemas = [
-  {
-    name: "PVR Vegas, Dwarka",
-    showtimes: ["10:30 AM", "01:45 PM", "05:00 PM", "08:15 PM", "11:30 PM"]
-  },
-  {
-    name: "PVR INOX, Himalya Mall",
-    showtimes: ["11:00 AM", "02:15 PM", "06:30 PM", "09:45 PM"]
-  },
-  {
-    name: "PVR Priya, Vasant Vihar",
-    showtimes: ["12:30 PM", "03:45 PM", "07:00 PM", "10:15 PM"]
-  }
-];
+import { ahmedabadCinemas } from "../../../data/cinemas";
 
 export default async function MovieDetails({ params }: any) {
 
@@ -50,7 +36,7 @@ export default async function MovieDetails({ params }: any) {
         </div>
 
         <div className="space-y-10">
-          {cinemas.map((cinema, idx) => (
+          {ahmedabadCinemas.map((cinema, idx) => (
             <div key={idx} className="bg-white border border-gray-100 rounded-3xl p-10 shadow-sm hover:shadow-md transition-all">
               <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-[#1a1a1a]">
                 <div className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center">

@@ -3,6 +3,7 @@
 import { useState, Suspense } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { allMovies } from "../../data/movies";
 
 const rows = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const soldSeats = ["A4", "A5", "C2", "C3", "F7", "F8", "F9", "D5"];
@@ -34,6 +35,9 @@ function SeatsContent() {
   const cinemaName = searchParams.get("cinema") || "PVR Cinema";
   const selectedTime = searchParams.get("time") || "05:00 PM";
 
+  const movie = allMovies.find((m: any) => m.title === movieTitle);
+  const moviePoster = movie?.posterUrl || "https://image.tmdb.org/t/p/w200/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg";
+
   const [selectedSeats, setSelectedSeats] = useState<{ id: string; category: string; price: number }[]>([]);
   const [selectedFood, setSelectedFood] = useState<{ id: string; name: string; price: number; count: number }[]>([]);
 
@@ -52,14 +56,15 @@ function SeatsContent() {
       const response = await fetch("http://localhost:5001/api/payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          movieTitle,
-          cinemaName,
-          showtime: selectedTime,
-          seats: selectedSeats.map(s => s.id),
-          totalAmount: total,
-          email
-        }),
+          body: JSON.stringify({
+            movieTitle,
+            cinemaName,
+            showtime: selectedTime,
+            seats: selectedSeats.map(s => s.id),
+            totalAmount: total,
+            email,
+            moviePoster
+          }),
       });
 
       const data = await response.json();

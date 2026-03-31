@@ -1,8 +1,8 @@
 export const nowShowingMovies = [
     {
         id: 1,
-        title: "Dhurandhar",
-        posterUrl: "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+        title: "Dhruandhar Revenge",
+        posterUrl: "https://assets-in.bmscdn.com/discovery-catalog/events/et00478890-qgcmxmdqeu-landscape.jpg",
         rating: 8.8,
         genres: ["Action", "Sci-Fi", "Thriller"],
         format: "IMAX 2D"
