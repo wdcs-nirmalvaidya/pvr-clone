@@ -16,7 +16,6 @@ export default function Signup() {
           </h1>
           <p className="text-gray-400 text-[10px] uppercase tracking-[0.3em] font-bold">Join the Elite Club</p>
         </div>
-
         <div className="mb-8">
           <h2 className="text-3xl font-bold text-gray-900 mb-1">Get Started</h2>
           <p className="text-gray-500 text-sm">Create your account to start booking</p>

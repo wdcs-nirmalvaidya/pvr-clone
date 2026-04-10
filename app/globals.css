@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #222222;
+  --background: #fdfdfd;
+  --foreground: #0f172a;
   --pvr-yellow: #ffc107;
   --pvr-gray: #f2f2f2;
-  --pvr-dark: #1a1a1a;
+  --pvr-dark: #0f172a;
+  --pvr-gold: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --card-bg: #ffffff;
+  --card-border: #f1f5f9;
 }
 
 @theme inline {
@@ -14,12 +19,52 @@
   --color-pvr-yellow: var(--pvr-yellow);
   --color-pvr-gray: var(--pvr-gray);
   --color-pvr-dark: var(--pvr-dark);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: 'Outfit', 'Inter', sans-serif;
   --font-mono: var(--font-geist-mono);
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+  }
+
+  .shadow-premium {
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1), 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
 }
